@@ -1,14 +1,37 @@
-{% if page.layout == "home-infographic" and site.data.theme.featured-image %}
+{% if site.data.theme.featured-image %}
+{% assign is_home = false %}
+{% if page.layout == "home-infographic" %}{% assign is_home = true %}{% endif %}
 <style>
 #home-banner {
-    background-image: url('{% include image/featured-image.html %}');
+    background-image: linear-gradient(rgba(42, 29, 23, 0.45), rgba(42, 29, 23, 0.75)), url('{% include image/featured-image.html %}');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: {{ site.data.theme.home-banner-image-position | default: 'center' }};
 }
 #home-title-box {
-    padding-top: {{ site.data.theme.home-title-y-padding | default: '5em' }};
-    padding-bottom: {{ site.data.theme.home-title-y-padding | default: '5em' }};
+    padding-top: {% if is_home %}{{ site.data.theme.home-title-y-padding | default: '5em' }}{% else %}3.5em{% endif %};
+    padding-bottom: {% if is_home %}{{ site.data.theme.home-title-y-padding | default: '5em' }}{% else %}3.5em{% endif %};
+}
+#home-title-box h1 {
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    margin-bottom: 0;
+}
+#home-title-box h1 a {
+    color: #fff;
+    text-decoration: none;
+}
+#home-title-box .banner-rule {
+    width: 5rem;
+    height: 3px;
+    background: #e8b878;
+    margin: 0.9rem auto;
+}
+#home-title-box .banner-tagline {
+    color: #f4ead8;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    margin-bottom: 0;
 }
 @media screen and (max-width: 576px) {
     #home-title-box {
@@ -17,14 +40,17 @@
 }
 </style>
 <div id="home-banner" class="container-fluid mb-0 p-0">
-    <div id="home-title-box" class="position-relative" >
-        <div class="p-2 text-center text-white bg-dark bg-opacity-75">
+    <div id="home-title-box" class="position-relative">
+        <div class="p-2 text-center">
             {% if site.organization-logo-nav %}
             <a class="d-none d-md-block" href="{{ site.organization-link }}">
                 <img id="home-banner-logo" src="{{ site.organization-logo-nav | relative_url }}" alt="{{ site.organization-name | escape }} home" >
             </a>{% endif %}
-            <h1 class="display-4">{{ site.title }}</h1>
-            {% if site.tagline %}<p class="mb-0">{{ site.tagline }}</p>{% endif %}
+            <h1 class="{% if is_home %}display-3{% else %}display-5{% endif %}"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+            {% if is_home and site.tagline %}
+            <div class="banner-rule"></div>
+            <p class="banner-tagline">{{ site.tagline }}</p>
+            {% endif %}
         </div>
         {% unless site.data.theme.featured-image contains '/' %}
         <div class="position-absolute bottom-0 end-0 px-2 bg-dark bg-opacity-75">
@@ -36,7 +62,7 @@
 <div class="container">
     <div class="row align-items-center">
         <div id="title" class="{% if site.organization-logo-banner %}col-md-9{% else %}col-12{% endif %}">
-            <h1 class="mt-2"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>	 
+            <h1 class="mt-2"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
             {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
         </div>
         {% if site.organization-logo-banner %}
