@@ -1,71 +1,80 @@
-/* 
-    Put your custom SCSS here! 
-    This allows you to override any CollectionBuilder or Bootstrap CSS without modifying the base theme files directly.
-*/
-
-/* ---------- Palette: crimson, gold, cream ---------- */
 :root, [data-bs-theme="light"] {
-    --bs-body-bg: #faf6ee;
-    --bs-body-color: #2b2420;
-    --bs-heading-color: #5c1a24;
-    --bs-link-color: #8a2432;
-    --bs-link-color-rgb: 138, 36, 50;
-    --bs-link-hover-color: #5c1a24;
-    --bs-link-hover-color-rgb: 92, 26, 36;
-    --bs-border-color: #e3d9c3;
-    --bs-primary-rgb: 138, 36, 50;
-    --bs-border-radius: 0.25rem;
-    --bs-body-font-family: "Lora", Georgia, serif;
+    --bs-body-bg: #f4ead8;
+    --bs-body-color: #2a1d17;
+    --bs-heading-color: #4a2312;
+    --bs-link-color: #a8481f;
+    --bs-link-color-rgb: 168, 72, 31;
+    --bs-link-hover-color: #7d3515;
+    --bs-link-hover-color-rgb: 125, 53, 21;
+    --bs-border-color: #dcc9a6;
+    --bs-primary-rgb: 168, 72, 31;
 }
 
-/* ---------- Headings in a refined serif ---------- */
-h1, h2, h3, h4, h5, h6, .navbar-brand {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+.btn-primary, .bg-primary {
+    background-color: #a8481f !important;
+    border-color: #a8481f !important;
+    color: #fff !important;
 }
-h1 { font-size: 3.2rem; }
-h2 { font-size: 2.4rem; }
-h3 { font-size: 2rem; }
-h4 { font-size: 1.6rem; }
+.btn-primary:hover {
+    background-color: #7d3515 !important;
+    border-color: #7d3515 !important;
+}
 
-/* ---------- Navigation bar ---------- */
 .navbar {
-    background-color: #1f1a24 !important;
-    border-bottom: 3px solid #c9a227;
-}
-.navbar .nav-link {
-    text-transform: none;
-    letter-spacing: 0.03em;
-    font-size: 1.15rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    background-color: #2a1d17 !important;
+    border-bottom: 3px solid #e8b878;
 }
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-    color: #e6c25a !important;
+    color: #e8b878 !important;
 }
 
-/* ---------- Buttons and tags ---------- */
-.btn-primary {
-    --bs-btn-bg: #8a2432;
-    --bs-btn-border-color: #8a2432;
-    --bs-btn-hover-bg: #5c1a24;
-    --bs-btn-hover-border-color: #5c1a24;
-    --bs-btn-active-bg: #5c1a24;
-    --bs-btn-active-border-color: #5c1a24;
-    --bs-btn-disabled-bg: #8a2432;
-    --bs-btn-disabled-border-color: #8a2432;
-}
-
-/* ---------- Cards on the homepage ---------- */
 .card {
-    --bs-card-border-color: #e3d9c3;
-    --bs-card-bg: #fffdf8;
-    box-shadow: 0 2px 8px rgba(60, 40, 20, 0.08);
+    --bs-card-bg: #fffaf0;
+    --bs-card-border-color: #dcc9a6;
 }
 .card-title, .card h2, .card h3 {
-    border-bottom: 2px solid #c9a227;
-    padding-bottom: 0.3rem;
-    display: inline-block;
+    border-bottom: 2px solid #e8b878;
+}
+
+footer {
+    background-color: #2a1d17 !important;
+    color: #f4ead8;
+}
+footer a { color: #e8b878; }
+
+.explore-rows {
+    background: #2a1d17;
+    color: #f4ead8;
+    padding: 1.5rem 2.5rem;
+    margin: 2rem 0;
+}
+.explore-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(232, 184, 120, 0.45);
+}
+.explore-row:first-child { border-top: none; }
+.explore-row h3 {
+    color: #f4ead8;
+    font-size: 2rem;
+    margin: 0 0 0.3rem;
+    border-bottom: none !important;
+    display: block;
+}
+.explore-row p { margin: 0; opacity: 0.85; }
+.explore-btn {
+    border: 1px solid #e8b878;
+    color: #e8b878;
+    padding: 0.6rem 1.6rem;
+    white-space: nowrap;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+}
+.explore-btn:hover { background: #e8b878; color: #2a1d17; }
+@media (max-width: 768px) {
+    .explore-row { flex-direction: column; align-items: flex-start; }
 }
