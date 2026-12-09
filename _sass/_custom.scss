@@ -1,51 +1,122 @@
+/* Custom styles - kapa palette (kept ASCII-only on purpose) */
+$ink: #2a1d17;
+$cream: #f4ead8;
+$card: #fffaf0;
+$rust: #a8481f;
+$rust-dark: #7d3515;
+$sand: #e8b878;
+$line: #dcc9a6;
+
 :root, [data-bs-theme="light"] {
-    --bs-body-bg: #f4ead8;
-    --bs-body-color: #2a1d17;
+    --bs-body-bg: #{$cream};
+    --bs-body-color: #{$ink};
     --bs-heading-color: #4a2312;
-    --bs-link-color: #a8481f;
+    --bs-link-color: #{$rust};
     --bs-link-color-rgb: 168, 72, 31;
-    --bs-link-hover-color: #7d3515;
+    --bs-link-hover-color: #{$rust-dark};
     --bs-link-hover-color-rgb: 125, 53, 21;
-    --bs-border-color: #dcc9a6;
+    --bs-border-color: #{$line};
     --bs-primary-rgb: 168, 72, 31;
+    --bs-dark-rgb: 42, 29, 23;
+    --bs-border-radius: 0.25rem;
+    --bs-body-font-family: "Lora", Georgia, serif;
 }
 
-.btn-primary, .bg-primary {
-    background-color: #a8481f !important;
-    border-color: #a8481f !important;
-    color: #fff !important;
+/* ---------- Headings ---------- */
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
 }
-.btn-primary:hover {
-    background-color: #7d3515 !important;
-    border-color: #7d3515 !important;
-}
+h1 { font-size: 3.2rem; }
+h2 { font-size: 2.4rem; }
+h3 { font-size: 2rem; }
+h4 { font-size: 1.6rem; }
 
+/* ---------- Header and footer: one color ---------- */
 .navbar {
-    background-color: #2a1d17 !important;
-    border-bottom: 3px solid #e8b878;
+    background-color: $ink !important;
+    border-bottom: 3px solid $sand;
+}
+.navbar .nav-link {
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-    color: #e8b878 !important;
+    color: $sand !important;
+}
+footer, .footer {
+    background-color: $ink !important;
+    color: $cream;
+    border-top: 3px solid $sand;
+}
+footer a, .footer a { color: $sand; }
+footer a:hover, .footer a:hover { color: #fff; }
+
+/* ---------- Buttons ---------- */
+@mixin solid-btn($bg, $hover) {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #{$bg};
+    --bs-btn-border-color: #{$bg};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$hover};
+    --bs-btn-hover-border-color: #{$hover};
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #{$hover};
+    --bs-btn-active-border-color: #{$hover};
+    background-color: $bg;
+    border-color: $bg;
+    color: #fff;
+    &:hover, &:focus, &:active {
+        background-color: $hover;
+        border-color: $hover;
+        color: #fff;
+    }
+}
+@mixin outline-btn($c) {
+    --bs-btn-color: #{$c};
+    --bs-btn-border-color: #{$c};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$c};
+    --bs-btn-hover-border-color: #{$c};
+    background-color: transparent;
+    border-color: $c;
+    color: $c;
+    &:hover, &:focus, &:active {
+        background-color: $c;
+        border-color: $c;
+        color: #fff;
+    }
+}
+.btn-primary, .btn-info { @include solid-btn($rust, $rust-dark); }
+.btn-secondary, .btn-dark { @include solid-btn($ink, $rust); }
+.btn-outline-primary, .btn-outline-secondary,
+.btn-outline-info, .btn-outline-dark { @include outline-btn($rust); }
+.btn .badge {
+    background-color: $sand !important;
+    color: $ink !important;
 }
 
+/* ---------- Cards ---------- */
 .card {
-    --bs-card-bg: #fffaf0;
-    --bs-card-border-color: #dcc9a6;
+    --bs-card-bg: #{$card};
+    --bs-card-border-color: #{$line};
+    box-shadow: 0 2px 8px rgba(60, 40, 20, 0.08);
 }
 .card-title, .card h2, .card h3 {
-    border-bottom: 2px solid #e8b878;
+    border-bottom: 2px solid $sand;
+    padding-bottom: 0.3rem;
+    display: inline-block;
 }
+.carousel-caption { font-family: "Cormorant Garamond", Georgia, serif; }
 
-footer {
-    background-color: #2a1d17 !important;
-    color: #f4ead8;
-}
-footer a { color: #e8b878; }
-
+/* ---------- Explore rows (only matters if you added them to index.md) ---------- */
 .explore-rows {
-    background: #2a1d17;
-    color: #f4ead8;
+    background: $ink;
+    color: $cream;
     padding: 1.5rem 2.5rem;
     margin: 2rem 0;
 }
@@ -59,7 +130,7 @@ footer a { color: #e8b878; }
 }
 .explore-row:first-child { border-top: none; }
 .explore-row h3 {
-    color: #f4ead8;
+    color: $cream;
     font-size: 2rem;
     margin: 0 0 0.3rem;
     border-bottom: none !important;
@@ -67,14 +138,13 @@ footer a { color: #e8b878; }
 }
 .explore-row p { margin: 0; opacity: 0.85; }
 .explore-btn {
-    border: 1px solid #e8b878;
-    color: #e8b878;
+    border: 1px solid $sand;
+    color: $sand;
     padding: 0.6rem 1.6rem;
     white-space: nowrap;
     text-decoration: none;
-    letter-spacing: 0.04em;
 }
-.explore-btn:hover { background: #e8b878; color: #2a1d17; }
+.explore-btn:hover { background: $sand; color: $ink; }
 @media (max-width: 768px) {
     .explore-row { flex-direction: column; align-items: flex-start; }
 }
