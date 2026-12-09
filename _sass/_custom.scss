@@ -69,28 +69,3 @@ h4 { font-size: 1.6rem; }
     padding-bottom: 0.3rem;
     display: inline-block;
 }
-
-/* ---------- Carousel caption ---------- */
-.carousel-caption {
-    font-family: "Cormorant Garamond", Georgia, serif;
-}
-
-/* ---------- Subtle featherwork-inspired triangle pattern ---------- */
-body {
-    background-color: #faf6ee;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 48 L24 0 L48 48 Z' fill='%238a2432' fill-opacity='0.07'/%3E%3Cpath d='M-24 0 L24 0 L0 48 Z' fill='%23c9a227' fill-opacity='0.10'/%3E%3Cpath d='M24 0 L72 0 L48 48 Z' fill='%23c9a227' fill-opacity='0.10'/%3E%3C/svg%3E");
-    background-size: 48px 48px;
-}
-
-/* keep reading areas solid so text stays easy to read */
-.card, main .container {
-    background-color: #fffdf8;
-}
-
-/* a stronger band of the pattern in the footer */
-footer {
-    background-color: #1f1a24;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 48 L24 0 L48 48 Z' fill='%238a2432' fill-opacity='0.35'/%3E%3Cpath d='M-24 0 L24 0 L0 48 Z' fill='%23c9a227' fill-opacity='0.30'/%3E%3Cpath d='M24 0 L72 0 L48 48 Z' fill='%23c9a227' fill-opacity='0.30'/%3E%3C/svg%3E");
-    color: #faf6ee;
-}
-footer a { color: #e6c25a; }
