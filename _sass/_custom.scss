@@ -21,10 +21,13 @@
 /* ---------- Headings in a refined serif ---------- */
 h1, h2, h3, h4, h5, h6, .navbar-brand {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.01em;
 }
-h1 { font-size: 2.6rem; }
+h1 { font-size: 3.2rem; }
+h2 { font-size: 2.4rem; }
+h3 { font-size: 2rem; }
+h4 { font-size: 1.6rem; }
 
 /* ---------- Navigation bar ---------- */
 .navbar {
@@ -32,9 +35,11 @@ h1 { font-size: 2.6rem; }
     border-bottom: 3px solid #c9a227;
 }
 .navbar .nav-link {
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.8rem;
+    text-transform: none;
+    letter-spacing: 0.03em;
+    font-size: 1.15rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
@@ -69,3 +74,23 @@ h1 { font-size: 2.6rem; }
 .carousel-caption {
     font-family: "Cormorant Garamond", Georgia, serif;
 }
+
+/* ---------- Subtle featherwork-inspired triangle pattern ---------- */
+body {
+    background-color: #faf6ee;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 48 L24 0 L48 48 Z' fill='%238a2432' fill-opacity='0.07'/%3E%3Cpath d='M-24 0 L24 0 L0 48 Z' fill='%23c9a227' fill-opacity='0.10'/%3E%3Cpath d='M24 0 L72 0 L48 48 Z' fill='%23c9a227' fill-opacity='0.10'/%3E%3C/svg%3E");
+    background-size: 48px 48px;
+}
+
+/* keep reading areas solid so text stays easy to read */
+.card, main .container {
+    background-color: #fffdf8;
+}
+
+/* a stronger band of the pattern in the footer */
+footer {
+    background-color: #1f1a24;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 48 L24 0 L48 48 Z' fill='%238a2432' fill-opacity='0.35'/%3E%3Cpath d='M-24 0 L24 0 L0 48 Z' fill='%23c9a227' fill-opacity='0.30'/%3E%3Cpath d='M24 0 L72 0 L48 48 Z' fill='%23c9a227' fill-opacity='0.30'/%3E%3C/svg%3E");
+    color: #faf6ee;
+}
+footer a { color: #e6c25a; }
